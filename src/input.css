@@ -124,108 +124,46 @@ body[data-page="registration"] {
   background: var(--play-paper);
 }
 
-body[data-page="registration"] .registration-header {
-  position: sticky;
-  z-index: 10;
-  border-color: rgb(255 255 255 / .12);
-  background: #132d25;
+body[data-page] .site-header {
+  background:#fffcf5;
+  border-color:#153e3024;
+  box-shadow:none;
 }
-
-body[data-page="registration"] .registration-header a { color: #fffdf8; }
-body[data-page="registration"] .registration-header .nav-link:hover { background: transparent; }
-body[data-page="registration"] .registration-header .nav-link[aria-current="page"] {
-  background: transparent;
-  color: var(--play-gold);
+body[data-page] .site-header a {color:#153e30}
+body[data-page] .site-header .site-brand {
+  display:inline-flex;align-items:center;gap:.55rem;
+  font:600 1.4rem Georgia,serif;letter-spacing:-.045em
 }
-
-.registration-hero {
-  min-height: calc(100svh - 5rem);
-  padding-block: clamp(1rem, 3vw, 3rem);
+.site-brand::before {content:"✳";font:1.65rem/1 Arial;color:#b85833}
+body[data-page] .site-header .nav-link:hover {color:#914224;background:transparent}
+body[data-page] .site-header .nav-link[aria-current="page"] {
+  color:#914224;border-color:#cf7048;background:transparent
 }
-
-.registration-hero-overlay {
-  background: linear-gradient(90deg, rgb(19 45 37 / .38), rgb(19 45 37 / .64) 58%, rgb(19 45 37 / .76));
+.registration-hero {background:linear-gradient(115deg,#fffcf5 5%,#f4f3e8 64%,#e6eddf)}
+.registration-hero .registration-hero-grid {align-items:center;padding-block:clamp(2.5rem,5vw,5rem)}
+.registration-hero-copy,.registration-hero-copy .registration-title {color:#143e31}
+.registration-hero-copy .registration-kicker,.registration-facts dt {color:#924421}
+.registration-hero-copy .registration-intro {color:#425a50;line-height:1.55;font-size:1.15rem}
+.registration-facts {border-color:#163c3029}
+.workshop-photo {position:relative;margin-top:2rem}
+.workshop-photo img {width:100%;height:clamp(155px,15vw,235px);object-fit:cover;object-position:center 63%;border-radius:16px 72px 16px 16px}
+.workshop-photo::after {
+  content:"✳";position:absolute;right:0;top:-.28em;color:#f7c860;
+  font:clamp(4rem,6vw,6rem)/1 Arial;transform:rotate(12deg)
 }
-
-.registration-hero-grid { align-items: start !important; }
-
-.registration-hero-copy {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: var(--play-radius) var(--play-radius-accent) var(--play-radius) var(--play-radius);
-  border: 1px solid rgb(255 255 255 / .2);
-  background: rgb(19 45 37 / .72);
-  padding: clamp(1.75rem, 4vw, 3.5rem);
-  color: #fffdf8;
-  box-shadow: 0 22px 55px rgb(5 24 19 / .22);
-  backdrop-filter: blur(3px);
-}
-
-.registration-hero-copy::before {
-  position: absolute;
-  right: -2.25rem;
-  bottom: -3.25rem;
-  z-index: -1;
-  width: 10rem;
-  height: 10rem;
-  border: 1.35rem solid rgb(255 255 255 / .72);
-  border-radius: 50%;
-  content: "";
-  opacity: .9;
-}
-
-.registration-hero-copy::after {
-  position: absolute;
-  top: 1rem;
-  right: 2.1rem;
-  content: "✦";
-  color: var(--play-gold);
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  line-height: 1;
-  transform: rotate(12deg);
-}
-
-.registration-kicker,
-.registration-hero-copy .registration-kicker {
-  max-width: calc(100% - 4rem);
-  color: var(--play-gold);
-}
-
-.registration-title,
-.registration-hero-copy .registration-title {
-  max-width: none;
-  color: #fffdf8;
-  font-family: "Arial Rounded MT Bold", "Avenir Next Rounded", "Avenir Next", sans-serif;
-  font-size: clamp(2.25rem, 3.5vw, 3.5rem);
-  line-height: 1.02;
-  letter-spacing: -.04em;
-  text-wrap: pretty;
-}
-
-.registration-intro,
-.registration-hero-copy .registration-intro {
-  max-width: 35rem;
-  color: #f4ecd8;
-  font-weight: 500;
-}
-
-.registration-facts { border-color: rgb(255 255 255 / .25); }
-.registration-facts dt,
-.registration-hero-copy .registration-facts dt { color: var(--play-gold); }
-.registration-facts dd { color: #fffdf8; }
 
 .registration-form {
   position: relative;
   z-index: 2;
   border: 1px solid rgb(19 45 37 / .12);
   border-radius: var(--play-radius);
-  background: #faf7ef;
-  box-shadow: 0 22px 55px rgb(5 24 19 / .18);
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 16px 48px rgb(26 58 42 / .08);
 }
 
 .registration-form-intro {
-  padding-bottom: 1.75rem;
+  padding-bottom: 1.1rem;
   border-bottom: 1px solid rgb(19 45 37 / .14);
 }
 
@@ -244,7 +182,7 @@ body[data-page="registration"] .registration-header .nav-link[aria-current="page
 }
 
 .registration-form form {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
 }
 
 .registration-content {
@@ -381,30 +319,6 @@ body[data-page="sequence_confirmed"] {
   background: var(--play-paper);
 }
 
-body[data-page="case_study"] .site-header,
-body[data-page="email_previews"] .site-header,
-body[data-page="confirmation"] .site-header,
-body[data-page="sequence_confirmed"] .site-header {
-  border-color: rgb(255 255 255 / .12);
-  background: #132d25;
-}
-
-body[data-page="case_study"] .site-brand,
-body[data-page="case_study"] .site-header .nav-link,
-body[data-page="email_previews"] .site-brand,
-body[data-page="email_previews"] .site-header .nav-link,
-body[data-page="confirmation"] .site-header a,
-body[data-page="sequence_confirmed"] .site-header a { color: #fffdf8; }
-
-body[data-page="case_study"] .site-header .nav-link:hover,
-body[data-page="email_previews"] .site-header .nav-link:hover { background: transparent; }
-
-body[data-page="case_study"] .site-header .nav-link[aria-current="page"],
-body[data-page="email_previews"] .site-header .nav-link[aria-current="page"] {
-  background: transparent;
-  color: var(--play-gold);
-}
-
 body[data-page="sequence_confirmed"] main { padding-top: 0; }
 
 body[data-page="case_study"] .display,
@@ -459,17 +373,6 @@ body[data-page="case_study"] > footer p,
 body[data-page="email_previews"] > footer a,
 body[data-page="email_previews"] > footer p { color: #fffdf8; }
 
-@media (min-width: 1024px) {
-  .registration-hero-copy {
-    padding-block: clamp(4.5rem, 6vw, 5.5rem);
-  }
-}
-
-@media (max-width: 1023px) {
-  .registration-hero-copy,
-  .registration-form { max-width: 45rem; }
-}
-
 @media (max-width: 639px) {
   .site-header-inner {
     align-items: stretch;
@@ -501,32 +404,10 @@ body[data-page="email_previews"] > footer p { color: #fffdf8; }
     text-align: center;
     white-space: nowrap;
   }
-  .nav-link[aria-current="page"] {
-    background: transparent;
-    color: #f1cd72;
-    box-shadow: none;
-  }
-  body[data-page="case_study"] .site-header .nav-link[aria-current="page"],
-  body[data-page="email_previews"] .site-header .nav-link[aria-current="page"],
-  body[data-page="registration"] .registration-header .nav-link[aria-current="page"] {
-    background: transparent;
-    color: #f1cd72;
-  }
-  .registration-hero-copy {
-    border-radius: 1.5rem 3.5rem 1.5rem 1.5rem;
-    box-shadow: 0 18px 42px rgb(5 24 19 / .2);
-  }
-  .registration-hero-copy::after { right: 1rem; }
-  .registration-title,
-  .registration-hero-copy .registration-title { font-size: clamp(1.9rem, 8vw, 2.35rem); }
   .registration-agenda { box-shadow: 4px 4px 0 var(--play-gold); }
 }
 
 /* Campaign editorial layout */
-.registration-hero .registration-hero-grid {align-items:center!important;padding-block:clamp(3rem,7vw,7rem)}
-.registration-hero .registration-hero-copy {background:none;backdrop-filter:none;border:none;box-shadow:none;padding:0;overflow:visible}
-.registration-hero-copy::before,.registration-hero-copy::after {display:none}
-.registration-hero .registration-hero-overlay {background:linear-gradient(95deg,#0b281ff7,#0b281fd9 42%,#0b281f66)}
 .registration-hero-copy .registration-title, body[data-page="email_previews"] .display, body[data-page="case_study"] .display {
  font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.03;text-wrap:balance
 }
@@ -541,7 +422,16 @@ body[data-page="email_previews"] .display {max-width:22ch;font-size:clamp(3rem,6
 .email-preview-card .email-preview-thumbnail {background:#e0e9de;padding:1.6rem 9% 0;height:clamp(17rem,28vw,25rem)}
 .email-preview-card:nth-child(even) .email-preview-thumbnail {background:#eadfc9}
 .email-preview-card .email-preview-thumbnail img {width:100%;height:auto;box-shadow:0 6px 26px #17352924}
-@media(max-width:700px){
- .registration-hero .registration-hero-overlay {background:#09281edb}
+@media(max-width:1023px){
+ .registration-hero .registration-hero-grid {max-width:44rem;gap:2rem}
+ .registration-hero .registration-hero-copy {padding:0}
+ .registration-hero .registration-facts {display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:1.25rem;padding-block:1rem;font-size:.9rem}
+ .registration-form {scroll-margin-top:9rem}
+}
+@media(max-width:540px){
+ .registration-hero .registration-title {font-size:clamp(2rem,9vw,2.7rem)}
+ .registration-hero .registration-facts {gap:.5rem;font-size:.79rem}
+ .registration-hero .registration-facts dt {font-size:.68rem}
+ .registration-form {padding:1.25rem}
 }
 .campaign-gallery-link {display:block;text-align:center;margin-top:1rem;color:#1f493b;font-weight:650;text-decoration:underline;text-underline-offset:4px}
