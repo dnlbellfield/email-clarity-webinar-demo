@@ -39,6 +39,7 @@ function activeDeliveryMode(value) {
 }
 
 async function getSequenceConfig() {
+  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) && location.port === "4188") return sequenceConfig;
   try {
     const response = await fetch(sequenceEndpoint, { headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error("configuration_unavailable");
@@ -138,6 +139,7 @@ function initSequenceForm(configurationPromise) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     await configurationPromise;
+    if (form.querySelector("button[type=submit]").disabled) return;
     if (!validate(form)) {
       document.querySelector('[aria-invalid="true"]')?.focus();
       return;
@@ -150,6 +152,11 @@ function initSequenceForm(configurationPromise) {
       status.focus();
       return;
     }
+    if (sequenceConfig.mode === "inactive") {
+      status.textContent = "Preview complete. No details were submitted and no email was sent.";
+      status.focus();
+      return;
+    }
     if (sequenceConfig.turnstileRequired && !turnstileToken) {
       status.textContent = "Complete the security check before submitting.";
       status.focus();
@@ -159,7 +166,7 @@ function initSequenceForm(configurationPromise) {
     button.disabled = true;
     button.textContent = "Preparing your email request…";
     status.textContent = "Sending your request…";
-    let result = { success: true, delivery: "inactive" };
+    let result;
     try {
       const response = await fetch(sequenceEndpoint, {
         method: "POST",
@@ -173,20 +180,21 @@ function initSequenceForm(configurationPromise) {
       });
       const responseBody = await response.json();
       if (!response.ok) throw new Error(responseBody.message || "The request could not be validated.");
+      if (!responseBody.success || activeDeliveryMode(responseBody.delivery) === "inactive") {
+        throw new Error("Email delivery is unavailable. Please try again later.");
+      }
       result = responseBody;
     } catch (error) {
-      if (sequenceConfig.mode !== "inactive") {
-        status.textContent = error.message || "The request could not be completed. Please try again.";
-        button.disabled = false;
-        button.textContent = "Receive the three-email sequence";
-        resetTurnstile();
-        status.focus();
-        return;
-      }
+      status.textContent = error.message || "The request could not be completed. Please try again.";
+      button.disabled = false;
+      button.textContent = "Receive the three-email sequence";
+      resetTurnstile();
+      status.focus();
+      return;
     }
 
     const delivery = activeDeliveryMode(result.delivery);
-    sessionStorage.setItem("commonlight_sequence_delivery", delivery);
+    try { sessionStorage.setItem("commonlight_sequence_delivery", delivery); } catch { /* Optional attribution only. */ }
     track("demo_sequence_request", { delivery_mode: delivery });
     window.location.assign("/confirmation.html");
   });
@@ -238,6 +246,7 @@ function initEmailPreviewDialog() {
       previousBodyOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       dialog.showModal();
+      dialog.querySelector("[data-email-dialog-content]").scrollTop = 0;
       closeButton.focus();
     });
   });
@@ -264,13 +273,25 @@ function initEmailPreviewDialog() {
 }
 
 function initConfirmation() {
-  const delivery = activeDeliveryMode(sessionStorage.getItem("commonlight_sequence_delivery"));
+  if (page !== "confirmation") return;
+  let delivery = "inactive";
+  try { delivery = activeDeliveryMode(sessionStorage.getItem("commonlight_sequence_delivery")); } catch { /* Storage may be disabled. */ }
   track("demo_sequence_confirmation_view", { delivery_mode: delivery });
 }
 
 window.dataLayer = window.dataLayer || [];
 const configurationPromise = getSequenceConfig();
 initSequenceForm(configurationPromise);
+configurationPromise.then(config => {
+  const form = document.querySelector("[data-sequence-form]");
+  if (!form) return;
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = false;
+  if (config.mode === "inactive") {
+    button.textContent = "Preview signup";
+    form.querySelector("[data-delivery-note]").textContent = "Preview only. Use a sample address. No information will be sent.";
+  }
+});
 initInteractiveTracking();
 initEmailPreviewDialog();
 initConfirmation();

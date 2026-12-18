@@ -521,3 +521,27 @@ body[data-page="email_previews"] > footer p { color: #fffdf8; }
   .registration-hero-copy .registration-title { font-size: clamp(1.9rem, 8vw, 2.35rem); }
   .registration-agenda { box-shadow: 4px 4px 0 var(--play-gold); }
 }
+
+/* Campaign editorial layout */
+.registration-hero .registration-hero-grid {align-items:center!important;padding-block:clamp(3rem,7vw,7rem)}
+.registration-hero .registration-hero-copy {background:none;backdrop-filter:none;border:none;box-shadow:none;padding:0;overflow:visible}
+.registration-hero-copy::before,.registration-hero-copy::after {display:none}
+.registration-hero .registration-hero-overlay {background:linear-gradient(95deg,#0b281ff7,#0b281fd9 42%,#0b281f66)}
+.registration-hero-copy .registration-title, body[data-page="email_previews"] .display, body[data-page="case_study"] .display {
+ font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.03;text-wrap:balance
+}
+.registration-hero-copy .registration-title {font-size:clamp(2.35rem,4.25vw,4.6rem)}
+.registration-title span {display:inline}
+.registration-title span+span::before {content:" "}
+[data-page="email_previews"] main>.section:first-child {padding-block:clamp(2.5rem,5vw,5rem) 1rem}
+body[data-page="email_previews"] .display {max-width:22ch;font-size:clamp(3rem,6vw,6rem)}
+[data-page="email_previews"] .lede {max-width:54ch}
+.email-preview-card {scroll-margin-top:6rem}
+.email-preview-card:target {outline:3px solid #99732c;outline-offset:5px}
+.email-preview-card .email-preview-thumbnail {background:#e0e9de;padding:1.6rem 9% 0;height:clamp(17rem,28vw,25rem)}
+.email-preview-card:nth-child(even) .email-preview-thumbnail {background:#eadfc9}
+.email-preview-card .email-preview-thumbnail img {width:100%;height:auto;box-shadow:0 6px 26px #17352924}
+@media(max-width:700px){
+ .registration-hero .registration-hero-overlay {background:#09281edb}
+}
+.campaign-gallery-link {display:block;text-align:center;margin-top:1rem;color:#1f493b;font-weight:650;text-decoration:underline;text-underline-offset:4px}
