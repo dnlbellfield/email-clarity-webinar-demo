@@ -99,6 +99,7 @@ async function initTurnstile() {
     sitekey: sequenceConfig.turnstileSiteKey,
     action: "demo_sequence",
     theme: "light",
+    size: container.clientWidth < 300 ? "compact" : "flexible",
     callback(token) { turnstileToken = token; },
     "expired-callback"() { turnstileToken = ""; },
     "error-callback"() { turnstileToken = ""; }

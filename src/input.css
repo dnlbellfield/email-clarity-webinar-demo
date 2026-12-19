@@ -57,14 +57,14 @@
   .email-preview-thumbnail { @apply relative block h-80 w-full cursor-zoom-in overflow-hidden border-0 border-b border-forest-950/10 bg-white p-0 text-left; }
   .email-preview-thumbnail img {
     @apply block h-auto transition duration-300;
-    width: calc(100% + 12px);
+    width: 100%;
     max-width: none;
-    margin: -5px -6px -7px;
+    margin: 0;
   }
   .email-preview-thumbnail:hover img { transform: scale(1.015); }
   .email-preview-details { @apply flex flex-1 flex-col bg-[#e8eee9] p-6 sm:p-8; }
   .email-preview-details h2 { @apply mt-2 text-2xl font-bold text-forest-950; }
-  .email-preview-details dl { @apply mt-5 space-y-4; }
+  .email-preview-details dl { @apply mt-5 flex-1 space-y-4; }
   .email-preview-details dl div { @apply border-t border-forest-950/10 pt-3; }
   .email-preview-details dt { @apply text-xs font-bold uppercase tracking-[.14em] text-forest-700; }
   .email-preview-details dd { @apply mt-1 leading-6 text-charcoal-700; }
@@ -79,9 +79,9 @@
   .email-dialog-scroll { @apply flex-1 overflow-y-auto overscroll-contain bg-white; overflow-x: hidden; }
   .email-preview-full {
     @apply block h-auto bg-white;
-    width: calc(100% + 12px);
+    width: 100%;
     max-width: none;
-    margin: -5px -6px -7px;
+    margin: 0;
   }
   .flow-step { @apply relative rounded-2xl border border-forest-950/10 bg-white p-5; }
   .site-footer { @apply border-t border-white/10 bg-forest-950 py-9 text-sm leading-6 text-cream-100; }
@@ -156,9 +156,8 @@ body[data-page] .site-header .nav-link[aria-current="page"] {
   position: relative;
   z-index: 2;
   border: 1px solid rgb(19 45 37 / .12);
-  border-radius: var(--play-radius);
-  background: #fff;
   border-radius: 24px;
+  background: #fff;
   box-shadow: 0 16px 48px rgb(26 58 42 / .08);
 }
 
@@ -191,98 +190,47 @@ body[data-page] .site-header .nav-link[aria-current="page"] {
   background: var(--play-paper);
 }
 
-.registration-content::before {
-  position: absolute;
-  top: 4rem;
-  right: -10rem;
-  width: 13rem;
-  height: 13rem;
-  border: 2.5rem solid var(--play-sage);
-  border-radius: 50%;
-  content: "";
-  opacity: .55;
+/* Workshop program */
+.workshop-program {
+  display:grid;
+  grid-template-columns:minmax(0, 4fr) minmax(0, 6fr);
+  gap:clamp(2rem,5vw,5rem);
+  color:#143e31;
 }
-
-.registration-section-heading .eyebrow {
-  display: inline-block;
-  transform: rotate(-1deg);
-  background: var(--play-gold);
-  padding: .45rem .8rem;
-  color: #132d25;
+.program-intro .eyebrow,.session-time {color:#924421}
+.program-intro h2,.program-schedule h3 {
+  font-family:Georgia,serif;
+  font-weight:400;
+  letter-spacing:-.035em;
+  line-height:1.08;
 }
-
-.registration-section-heading .section-title {
-  max-width: 19ch;
-  font-family: "Arial Rounded MT Bold", "Avenir Next Rounded", "Avenir Next", sans-serif;
-  font-size: clamp(2.05rem, 3.4vw, 3.1rem);
-  line-height: 1.06;
-  letter-spacing: -.035em;
+.program-intro h2 {font-size:clamp(2.25rem,3.45vw,3.25rem);margin:1rem 0}
+.program-intro h2 + p,.program-schedule li div > p:last-child {color:#41594e;line-height:1.55}
+.program-intro h2 + p {font-size:1.1rem;max-width:39ch}
+.program-intro figure {margin-top:2rem}
+.program-intro img {width:100%;height:auto;aspect-ratio:3/2;border-radius:1rem 3.5rem 1rem 1rem}
+.program-intro figcaption {display:flex;align-items:center;gap:.55rem;font-size:.93rem;margin-top:.75rem;font-weight:600}
+.program-intro figcaption span {font:1.4rem/1 Arial;color:#b85833}
+.program-hours {font-size:.94rem;font-weight:600;padding-bottom:1rem;border-bottom:1px solid #143e3166}
+.program-schedule li {display:grid;grid-template-columns:5.75rem 1fr;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #143e3130}
+.session-time {font-variant-numeric:tabular-nums;font-size:.95rem;font-weight:700;padding-top:.25rem}
+.program-schedule h3 {font-size:clamp(1.5rem,2.1vw,1.85rem)}
+.session-speaker {margin:.5rem 0 .65rem;font-size:.925rem;line-height:1.45}
+@media(max-width:959px) {
+  .workshop-program {grid-template-columns:1fr;max-width:46rem}
+  .program-intro {display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;align-items:center}
+  .program-intro figure {margin:0}
 }
-
-.registration-featured-speaker {
-  border: 1.5px solid #132d25;
-  border-radius: var(--play-radius) var(--play-radius-accent) var(--play-radius) var(--play-radius);
-  box-shadow: 6px 6px 0 var(--play-sage);
+@media(max-width:639px) {
+  .program-intro {grid-template-columns:1fr;gap:1.25rem}
+  .program-intro h2 {font-size:2.1rem}
+  .program-schedule li {grid-template-columns:1fr;gap:.5rem;padding:1.25rem 0}
+  .session-time {padding:0}
+  .program-hours {font-size:.875rem}
 }
-
-@media (min-width: 768px) {
-  .registration-featured-speaker-copy {
-    padding-top: calc(1.75rem + 50px);
-  }
-}
-
-.registration-featured-speaker-time {
-  font-size: clamp(.875rem, .4375rem + 1.37vw, 1.3125rem);
-  line-height: 1.4;
-}
-
-.registration-featured-speaker-name {
-  font-size: clamp(1.5rem, .75rem + 2.34vw, 2.25rem);
-  line-height: 1.15;
-}
-
-.registration-featured-speaker-role {
-  font-size: clamp(1rem, .875rem + .39vw, 1.125rem);
-  line-height: 1.4;
-}
-
-.registration-featured-speaker-description {
-  font-size: clamp(1rem, .875rem + .39vw, 1.125rem);
-  line-height: 1.5;
-}
-
-.registration-speaker-card {
-  position: relative;
-  overflow: hidden;
-  border: 1.5px solid #132d25;
-  border-radius: var(--play-radius) var(--play-radius-accent) var(--play-radius) var(--play-radius);
-  box-shadow: none;
-}
-
-.registration-speaker-card:nth-child(1) { background: #eee4bf; }
-.registration-speaker-card:nth-child(2) { background: var(--play-sage); }
-.registration-speaker-card:nth-child(3) { background: #f1eadc; }
-
-.registration-speaker-card h3 { font-size: 1.375rem; }
-
-.registration-agenda {
-  border: 1px solid rgb(255 255 255 / .12);
-  border-radius: var(--play-radius) var(--play-radius-accent) var(--play-radius) var(--play-radius);
-  background: #132d25;
-  box-shadow: 6px 6px 0 var(--play-gold);
-  color: #fffdf8;
-}
-
-.registration-agenda .eyebrow { color: var(--play-gold); }
-.registration-agenda h2,
-.registration-agenda p,
-.registration-agenda li { color: #fffdf8; }
-.registration-agenda li { border-color: rgb(255 255 255 / .18); }
-.registration-agenda strong { color: #f1cd72; }
-.registration-agenda h2 { font-size: 1.75rem; }
 
 .registration-figure {
-  border: 1.5px solid #132d25;
+  border: 1px solid rgb(19 45 37 / .16);
   border-radius: var(--play-radius) var(--play-radius-accent) var(--play-radius) var(--play-radius);
   background: #132d25;
   box-shadow: 0 20px 45px rgb(19 45 37 / .14);
@@ -298,7 +246,7 @@ body[data-page] .site-header .nav-link[aria-current="page"] {
 }
 
 .registration-footer {
-  margin-top: 6rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
   border-color: transparent;
   background: #132d25;
 }
@@ -319,20 +267,22 @@ body[data-page="sequence_confirmed"] {
   background: var(--play-paper);
 }
 
-body[data-page="sequence_confirmed"] main { padding-top: 0; }
 
-body[data-page="case_study"] .display,
-body[data-page="email_previews"] .display,
+
 body[data-page="confirmation"] h1,
 body[data-page="sequence_confirmed"] h1 {
-  font-family: "Arial Rounded MT Bold", "Avenir Next Rounded", "Avenir Next", sans-serif;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  text-wrap: balance;
   font-size: clamp(2.45rem, 4.3vw, 3.8rem);
   line-height: 1.04;
   letter-spacing: -.04em;
 }
 
 body[data-page="case_study"] .section-title {
-  font-family: "Arial Rounded MT Bold", "Avenir Next Rounded", "Avenir Next", sans-serif;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  text-wrap: balance;
   font-size: clamp(2rem, 3vw, 2.75rem);
   line-height: 1.08;
 }
@@ -347,18 +297,18 @@ body[data-page="sequence_confirmed"] .card {
 }
 
 body[data-page="case_study"] main > section:first-child figure {
-  border: 1.5px solid #132d25;
+  border: 1px solid rgb(19 45 37 / .16);
   border-radius: var(--play-radius) var(--play-radius-accent) var(--play-radius) var(--play-radius);
-  box-shadow: 6px 6px 0 var(--play-sage);
+  box-shadow: 0 12px 32px rgb(19 45 37 / .07);
 }
 
 body[data-page="case_study"] main > section.bg-cream-100 { background: #e8eee7; }
 
 body[data-page="email_previews"] .email-preview-card {
-  border: 1.5px solid #132d25;
-  border-radius: 10px;
+  border: 1px solid rgb(19 45 37 / .16);
+  border-radius: 1.5rem;
   background: #faf7ef;
-  box-shadow: 6px 6px 0 var(--play-sage);
+  box-shadow: 0 12px 32px rgb(19 45 37 / .07);
 }
 
 body[data-page="email_previews"] .email-preview-details { background: #faf7ef; }
@@ -402,9 +352,9 @@ body[data-page="email_previews"] > footer p { color: #fffdf8; }
     font-size: clamp(.68rem, 3.1vw, .8125rem);
     line-height: 1.15;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
   }
-  .registration-agenda { box-shadow: 4px 4px 0 var(--play-gold); }
+
 }
 
 /* Campaign editorial layout */
@@ -415,7 +365,7 @@ body[data-page="email_previews"] > footer p { color: #fffdf8; }
 .registration-title span {display:inline}
 .registration-title span+span::before {content:" "}
 [data-page="email_previews"] main>.section:first-child {padding-block:clamp(2.5rem,5vw,5rem) 1rem}
-body[data-page="email_previews"] .display {max-width:22ch;font-size:clamp(3rem,6vw,6rem)}
+body[data-page="email_previews"] .display {max-width:22ch;font-size:clamp(2.5rem,5vw,4.75rem)}
 [data-page="email_previews"] .lede {max-width:54ch}
 .email-preview-card {scroll-margin-top:6rem}
 .email-preview-card:target {outline:3px solid #99732c;outline-offset:5px}
@@ -435,3 +385,78 @@ body[data-page="email_previews"] .display {max-width:22ch;font-size:clamp(3rem,6
  .registration-form {padding:1.25rem}
 }
 .campaign-gallery-link {display:block;text-align:center;margin-top:1rem;color:#1f493b;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+
+/* Shared campaign spacing and controls */
+body[data-page] {min-height:100svh;display:flex;flex-direction:column}
+body[data-page] > main {flex:1}
+body[data-page] > footer {border-top:1px solid rgb(255 255 255 / .16)}
+.site-footer-nav {flex-shrink:0}
+:is(.button,.button-secondary) {text-align:center;line-height:1.35;min-height:3.125rem}
+:is(.button,.button-secondary,.nav-link,.site-brand):focus-visible {outline-offset:4px}
+.registration-form,.email-preview-card,#implementation {scroll-margin-top:6rem}
+.registration-form [data-form-status]:empty {display:none}
+.registration-form [data-turnstile] {max-width:100%}
+.registration-hero-grid > * {min-width:0}
+.registration-figure.shell {width:calc(100% - 4rem);max-width:68rem;padding:0;margin-top:0}
+.registration-content {padding-block:clamp(3rem,6vw,5rem)}
+.registration-hero .registration-facts {row-gap:1rem}
+.registration-kicker {text-wrap:balance}
+.registration-facts dd {text-wrap:balance}
+.registration-form input[type="checkbox"] {accent-color:#1f493b}
+.email-preview-details .eyebrow {font-size:.78rem;letter-spacing:.12em}
+.email-preview-card .email-preview-thumbnail {display:flex;align-items:flex-start;justify-content:center}
+.email-preview-card .email-preview-thumbnail img {flex:none}
+@media (max-width:360px) {
+  .registration-hero .registration-facts {display:grid;grid-template-columns:1fr 1fr}
+  .registration-facts div:last-child {grid-column:1/-1}
+  .registration-form.card {padding:1rem}
+}
+@media (max-width:540px) {
+  [data-page="case_study"] main .flex.flex-wrap > a,
+  .email-preview-closing .flex > a {width:100%;text-align:center}
+}
+.email-preview-details h2,.email-preview-closing h2,
+[data-page="case_study"] main .bg-forest-950 h2,
+[data-page="case_study"] main .card h3 {
+  font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.12
+}
+[data-page="case_study"] main>.section {padding-block:clamp(3rem,5vw,5rem)}
+[data-page="case_study"] main .card {border-radius:1.5rem;background:#fffdf8}
+[data-page="case_study"] main .card h3 {font-size:1.5rem}
+[data-page="case_study"] main>.section:first-child .display {max-width:24ch}
+.email-preview-grid {row-gap:2rem}
+.email-preview-closing {margin-top:clamp(2.5rem,5vw,4rem)}
+.email-preview-card .email-preview-thumbnail img {border-radius:.5rem .5rem 0 0}
+.email-preview-details h2 {font-size:1.8rem}
+.email-preview-card:target {outline:2px solid #99732c}
+.receipt {display:grid;align-items:center;background:linear-gradient(120deg,#fffcf5,#f4f3e8 60%,#e6eddf);padding-block:clamp(2rem,5vw,5rem)}
+.receipt .shell {max-width:49rem}
+body[data-page] .receipt .card {padding:clamp(1.5rem,4vw,3.5rem);background:#fffdf8;border-radius:1.5rem}
+.receipt-icon {display:block;margin:0 auto 1.25rem;width:3.5rem;height:3.5rem;padding:.95rem;background:#f6d886;color:#143e31;border-radius:50%}
+.receipt .eyebrow {color:#914224;font-size:.78rem}
+body[data-page] .receipt h1 {max-width:18ch;margin:.875rem auto 1.25rem;font-size:clamp(2.1rem,4.4vw,3.6rem);color:#143e31;line-height:1.06}
+.receipt-copy,.receipt-note {max-width:48ch;margin-inline:auto;color:#40534b;line-height:1.6;text-wrap:pretty}
+.receipt-copy {font-size:1.125rem}
+.receipt-note {margin-top:1rem;font-size:.975rem}
+.receipt-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:.875rem;border-top:1px solid #163c3026;padding-top:1.5rem;margin-top:1.75rem}
+@media(max-width:800px){
+  body[data-page] .site-header {position:static}
+  .registration-form,.email-preview-card,#implementation {scroll-margin-top:1rem}
+  .site-footer-inner {align-items:flex-start;flex-direction:column;gap:1rem}
+  .site-footer-nav {flex-shrink:1}
+  .site-header-inner {flex-direction:column;gap:.375rem;align-items:center;padding-block:.875rem .5rem}
+  .site-header-inner .site-brand {align-self:center}
+  .site-nav {justify-content:center}
+}
+@media(max-width:639px){
+  .site-nav {display:flex;justify-content:space-between;gap:.25rem}
+  .site-header-inner.shell {padding-inline:1rem}
+  .site-nav .nav-link {min-height:2.75rem;font-size:clamp(.72rem,3.2vw,.85rem);text-wrap:balance}
+  .registration-figure.shell {width:calc(100% - 2.5rem)}
+  .receipt-actions,.receipt-actions a {width:100%}
+  .receipt-copy {font-size:1rem}
+  .receipt .shell {padding-inline:1rem}
+  .receipt-actions {gap:.75rem}
+  .email-preview-grid {gap:1.5rem}
+  .email-preview-details {padding:1.375rem}
+}

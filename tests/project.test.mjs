@@ -65,10 +65,11 @@ test("opt-in journey pages contain only user-facing next-step language", async (
 
   const confirmation = await readFile("site/confirmation.html", "utf8");
   assert.match(confirmation, /Check your inbox/i);
-  assert.match(confirmation, /Click its link to confirm that you made the request and start the Commonlight emails/i);
+  assert.match(confirmation, /Confirm your Commonlight demo sequence/i);
 
+  assert.match(confirmation, /only after you confirm/i);
   const sequenceConfirmed = await readFile("site/sequence-confirmed.html", "utf8");
-  assert.match(sequenceConfirmed, /The first Commonlight email should arrive shortly/i);
+  assert.match(sequenceConfirmed, /Your workshop details/i);
 });
 
 test("the locked workshop definition is consistent across campaign sources", async () => {
