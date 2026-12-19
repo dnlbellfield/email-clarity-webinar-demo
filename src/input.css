@@ -114,10 +114,11 @@ body[data-page="case_study"] main .lede {
   font-weight: 500;
 }
 
-/* Register-page concept: playful editorial, scoped so no other page changes. */
-body[data-page="registration"] {
-  --play-sage: #d8dfd1;
-  --play-gold: #dfc98f;
+/* Shared campaign palette and page frame */
+body[data-page] {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   --play-paper: #f6f1e7;
   --play-radius: 2rem;
   --play-radius-accent: 5rem;
@@ -251,31 +252,11 @@ body[data-page] .site-header .nav-link[aria-current="page"] {
   background: #132d25;
 }
 
-.registration-footer p,
-.registration-footer a { color: #fffdf8; }
+.site-footer p,.site-footer a {color:#fffdf8}
 
-/* Carry the campaign's visual language through the portfolio and journey pages. */
-body[data-page="case_study"],
-body[data-page="email_previews"],
-body[data-page="confirmation"],
-body[data-page="sequence_confirmed"] {
-  --play-sage: #d8dfd1;
-  --play-gold: #dfc98f;
-  --play-paper: #f6f1e7;
-  --play-radius: 2rem;
-  --play-radius-accent: 5rem;
-  background: var(--play-paper);
-}
-
-
-
-body[data-page="confirmation"] h1,
-body[data-page="sequence_confirmed"] h1 {
+.receipt h1 {
   font-family: Georgia, serif;
   font-weight: 400;
-  text-wrap: balance;
-  font-size: clamp(2.45rem, 4.3vw, 3.8rem);
-  line-height: 1.04;
   letter-spacing: -.04em;
 }
 
@@ -313,50 +294,6 @@ body[data-page="email_previews"] .email-preview-card {
 
 body[data-page="email_previews"] .email-preview-details { background: #faf7ef; }
 
-body[data-page="case_study"] > footer,
-body[data-page="email_previews"] > footer {
-  border-color: rgb(255 255 255 / .1);
-}
-
-body[data-page="case_study"] > footer a,
-body[data-page="case_study"] > footer p,
-body[data-page="email_previews"] > footer a,
-body[data-page="email_previews"] > footer p { color: #fffdf8; }
-
-@media (max-width: 639px) {
-  .site-header-inner {
-    align-items: stretch;
-    flex-direction: column;
-    gap: .75rem;
-    min-height: 0;
-    padding-block: .85rem .75rem;
-  }
-  .site-brand {
-    align-self: flex-start;
-    font-size: 1.25rem;
-    line-height: 1.25;
-  }
-  .site-nav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-    gap: .75rem;
-  }
-  .nav-link {
-    display: flex;
-    min-width: 0;
-    min-height: 2.25rem;
-    align-items: center;
-    justify-content: center;
-    padding: .35rem .2rem;
-    font-size: clamp(.68rem, 3.1vw, .8125rem);
-    line-height: 1.15;
-    text-align: center;
-    white-space: normal;
-  }
-
-}
-
 /* Campaign editorial layout */
 .registration-hero-copy .registration-title, body[data-page="email_previews"] .display, body[data-page="case_study"] .display {
  font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.03;text-wrap:balance
@@ -367,16 +304,13 @@ body[data-page="email_previews"] > footer p { color: #fffdf8; }
 [data-page="email_previews"] main>.section:first-child {padding-block:clamp(2.5rem,5vw,5rem) 1rem}
 body[data-page="email_previews"] .display {max-width:22ch;font-size:clamp(2.5rem,5vw,4.75rem)}
 [data-page="email_previews"] .lede {max-width:54ch}
-.email-preview-card {scroll-margin-top:6rem}
-.email-preview-card:target {outline:3px solid #99732c;outline-offset:5px}
 .email-preview-card .email-preview-thumbnail {background:#e0e9de;padding:1.6rem 9% 0;height:clamp(17rem,28vw,25rem)}
 .email-preview-card:nth-child(even) .email-preview-thumbnail {background:#eadfc9}
-.email-preview-card .email-preview-thumbnail img {width:100%;height:auto;box-shadow:0 6px 26px #17352924}
+.email-preview-card .email-preview-thumbnail img {width:100%;height:auto;flex:none;border-radius:.5rem .5rem 0 0;box-shadow:0 6px 26px #17352924}
 @media(max-width:1023px){
  .registration-hero .registration-hero-grid {max-width:44rem;gap:2rem}
  .registration-hero .registration-hero-copy {padding:0}
  .registration-hero .registration-facts {display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:1.25rem;padding-block:1rem;font-size:.9rem}
- .registration-form {scroll-margin-top:9rem}
 }
 @media(max-width:540px){
  .registration-hero .registration-title {font-size:clamp(2rem,9vw,2.7rem)}
@@ -387,13 +321,12 @@ body[data-page="email_previews"] .display {max-width:22ch;font-size:clamp(2.5rem
 .campaign-gallery-link {display:block;text-align:center;margin-top:1rem;color:#1f493b;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 
 /* Shared campaign spacing and controls */
-body[data-page] {min-height:100svh;display:flex;flex-direction:column}
 body[data-page] > main {flex:1}
 body[data-page] > footer {border-top:1px solid rgb(255 255 255 / .16)}
 .site-footer-nav {flex-shrink:0}
 :is(.button,.button-secondary) {text-align:center;line-height:1.35;min-height:3.125rem}
 :is(.button,.button-secondary,.nav-link,.site-brand):focus-visible {outline-offset:4px}
-.registration-form,.email-preview-card,#implementation {scroll-margin-top:6rem}
+.registration-form,.email-preview-card,#implementation,#agenda-heading {scroll-margin-top:6rem}
 .registration-form [data-form-status]:empty {display:none}
 .registration-form [data-turnstile] {max-width:100%}
 .registration-hero-grid > * {min-width:0}
@@ -405,7 +338,6 @@ body[data-page] > footer {border-top:1px solid rgb(255 255 255 / .16)}
 .registration-form input[type="checkbox"] {accent-color:#1f493b}
 .email-preview-details .eyebrow {font-size:.78rem;letter-spacing:.12em}
 .email-preview-card .email-preview-thumbnail {display:flex;align-items:flex-start;justify-content:center}
-.email-preview-card .email-preview-thumbnail img {flex:none}
 @media (max-width:360px) {
   .registration-hero .registration-facts {display:grid;grid-template-columns:1fr 1fr}
   .registration-facts div:last-child {grid-column:1/-1}
@@ -426,9 +358,8 @@ body[data-page] > footer {border-top:1px solid rgb(255 255 255 / .16)}
 [data-page="case_study"] main>.section:first-child .display {max-width:24ch}
 .email-preview-grid {row-gap:2rem}
 .email-preview-closing {margin-top:clamp(2.5rem,5vw,4rem)}
-.email-preview-card .email-preview-thumbnail img {border-radius:.5rem .5rem 0 0}
 .email-preview-details h2 {font-size:1.8rem}
-.email-preview-card:target {outline:2px solid #99732c}
+.email-preview-card:target {outline:2px solid #99732c;outline-offset:5px}
 .receipt {display:grid;align-items:center;background:linear-gradient(120deg,#fffcf5,#f4f3e8 60%,#e6eddf);padding-block:clamp(2rem,5vw,5rem)}
 .receipt .shell {max-width:49rem}
 body[data-page] .receipt .card {padding:clamp(1.5rem,4vw,3.5rem);background:#fffdf8;border-radius:1.5rem}
@@ -441,7 +372,7 @@ body[data-page] .receipt h1 {max-width:18ch;margin:.875rem auto 1.25rem;font-siz
 .receipt-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:.875rem;border-top:1px solid #163c3026;padding-top:1.5rem;margin-top:1.75rem}
 @media(max-width:800px){
   body[data-page] .site-header {position:static}
-  .registration-form,.email-preview-card,#implementation {scroll-margin-top:1rem}
+  .registration-form,.email-preview-card,#implementation,#agenda-heading {scroll-margin-top:1rem}
   .site-footer-inner {align-items:flex-start;flex-direction:column;gap:1rem}
   .site-footer-nav {flex-shrink:1}
   .site-header-inner {flex-direction:column;gap:.375rem;align-items:center;padding-block:.875rem .5rem}
@@ -449,9 +380,10 @@ body[data-page] .receipt h1 {max-width:18ch;margin:.875rem auto 1.25rem;font-siz
   .site-nav {justify-content:center}
 }
 @media(max-width:639px){
-  .site-nav {display:flex;justify-content:space-between;gap:.25rem}
+  .site-header-inner {min-height:0}
+  .site-nav {width:100%;justify-content:space-between;gap:.25rem}
   .site-header-inner.shell {padding-inline:1rem}
-  .site-nav .nav-link {min-height:2.75rem;font-size:clamp(.72rem,3.2vw,.85rem);text-wrap:balance}
+  .site-nav .nav-link {display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:.35rem .2rem;min-height:2.75rem;font-size:clamp(.72rem,3.2vw,.85rem);text-wrap:balance}
   .registration-figure.shell {width:calc(100% - 2.5rem)}
   .receipt-actions,.receipt-actions a {width:100%}
   .receipt-copy {font-size:1rem}
